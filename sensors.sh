@@ -67,7 +67,7 @@ snapshot() {
     gpu_temp=$(read_temp "$GPU_DEV/temp1_input")
     [ -f "$GPU_DEV/fan1_input" ] && gpu_fan=$(read_rpm "$GPU_DEV/fan1_input")
   elif [ -n "$NVIDIA_FALLBACK" ]; then
-    gpu_temp=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | tr -dc '0-9')
+    gpu_temp=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | awk '$1 ~ /^[0-9]+(\.[0-9]+)?$/ { printf "%.0f", $1 }')
     [ -n "$gpu_temp" ] || gpu_temp="-"
   fi
 
